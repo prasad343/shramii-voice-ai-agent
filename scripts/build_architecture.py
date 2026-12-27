@@ -90,7 +90,7 @@ block(404,431,351,105,"Privacy and observability","Validate webhook signatures, 
 c.showPage()
 # Page 3
 header(3,"RESULTS","Verified assignment results","Actual PostgreSQL 16.2 / MongoDB 7.0.14 execution, using deterministic mock extraction")
-r=json.loads((ROOT/"evidence/live_run/run_result.json").read_text())
+r=json.loads((ROOT/"evidence/live_run/run_result.json").read_text(encoding="utf-8"))
 for i,(num,label) in enumerate([("8/8","Mandatory cases"),("18/18","Automated tests"),("2","Waitlist assignments"),("8","Human review cases")]):
     x=36+i*181
     rect(x,114,170,58,"#FFFFFF",line);text(x+11,141,num,22,"Bold",teal);text(x+11,157,label,9,"Body",muted)
