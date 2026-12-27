@@ -80,11 +80,11 @@ def test_controlled_fault(tmp_path):
     s=scenarios()[-1].model_copy(update={"id":"controlled-failure","inject_fault":True})
     r=run_batch(tmp_path,[s],date="2026-12-28",mode="mock",database_url="",mongo_uri="")
     assert r["results"][0]["human_required"] and r["results"][0]["error"]=="RuntimeError"
-    trace=json.loads((tmp_path/"controlled-failure_trace.json").read_text())
+    trace=json.loads((tmp_path/"controlled-failure_trace.json").read_text(encoding="utf-8"))
     assert trace["status"]=="failed" and any(e["event"]=="chain_error" for e in trace["callback_events"])
 
 def test_training_jsonl():
-    rows=[json.loads(l) for l in (DATA/"training_examples.jsonl").read_text().splitlines()]
+    rows=[json.loads(l) for l in (DATA/"training_examples.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(rows)==10
     assert any(Details.model_validate(x["output"]).language=="hi" for x in rows)
     assert all(Details.model_validate(x["output"])==extract([x["input"]]) for x in rows)
