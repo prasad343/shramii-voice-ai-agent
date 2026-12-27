@@ -1,0 +1,17 @@
+{
+  "browser": "Chromium headless",
+  "live_services": [
+    "PostgreSQL",
+    "MongoDB"
+  ],
+  "required_cases_passed": 8,
+  "screenshot_count": 14,
+  "verified_panels": [
+    "operations",
+    "transcript",
+    "extracted JSON",
+    "data evidence",
+    "agent flow"
+  ],
+  "javascript_errors": []
+}

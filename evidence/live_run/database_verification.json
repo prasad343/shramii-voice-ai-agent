@@ -1,0 +1,168 @@
+{
+  "postgres_version": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+  "mongo_version": "7.0.14",
+  "sql_query": "SELECT s.technician_id, t.name AS technician, s.service_date, s.slot,\n s.visit_id, c.name AS customer, s.status FROM schedule s\n JOIN technicians t ON t.id=s.technician_id JOIN visits v ON v.id=s.visit_id\n JOIN customers c ON c.id=v.customer_id WHERE s.service_date=%s\n ORDER BY s.technician_id,s.slot",
+  "schedule_rows": [
+    {
+      "technician_id": "T1",
+      "technician": "Aarav",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "visit_id": "V01",
+      "customer": "Anaya M.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T1",
+      "technician": "Aarav",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "visit_id": "V02",
+      "customer": "Dev R.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T1",
+      "technician": "Aarav",
+      "service_date": "2026-12-28",
+      "slot": "14:00-16:00",
+      "visit_id": "WAIT-W01",
+      "customer": "Tara G.",
+      "status": "WAITLIST_ASSIGNED"
+    },
+    {
+      "technician_id": "T1",
+      "technician": "Aarav",
+      "service_date": "2026-12-28",
+      "slot": "16:00-18:00",
+      "visit_id": "V04",
+      "customer": "Kavya S.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T2",
+      "technician": "Meera",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "visit_id": "V05",
+      "customer": "Rohan P.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T2",
+      "technician": "Meera",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "visit_id": "V06",
+      "customer": "Nisha D.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T2",
+      "technician": "Meera",
+      "service_date": "2026-12-28",
+      "slot": "14:00-16:00",
+      "visit_id": "V07",
+      "customer": "Vivaan J.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T2",
+      "technician": "Meera",
+      "service_date": "2026-12-28",
+      "slot": "16:00-18:00",
+      "visit_id": "V08",
+      "customer": "Sana B.",
+      "status": "HOLD"
+    },
+    {
+      "technician_id": "T3",
+      "technician": "Kabir",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "visit_id": "WAIT-W02",
+      "customer": "Neil A.",
+      "status": "WAITLIST_ASSIGNED"
+    },
+    {
+      "technician_id": "T3",
+      "technician": "Kabir",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "visit_id": "V10",
+      "customer": "Diya V.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "duplicate_slot_rejected": true,
+  "opt_out_persisted": true,
+  "mongo_query": {
+    "human_required": true
+  },
+  "mongo_document_count": 12,
+  "mongo_human_case_count": 8,
+  "mongo_saved_document": {
+    "_id": "V06",
+    "run_id": "40e056f4-ec8e-49c5-9d48-8855135a8c8b",
+    "scenario": "case-06",
+    "customer_id": "C06",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "There is a burning smell from the microwave; Landmark: River Park; Slot: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "For safety, stop using the appliance. If there is immediate danger, contact local emergency services. I will escalate this urgently."
+      },
+      {
+        "role": "agent",
+        "text": "Urgent appliance hazard; stop normal dispatch and escalate to a human."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "There is a burning smell from the microwave",
+      "landmark": "River Park",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": true,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "Urgent appliance hazard; stop normal dispatch and escalate to a human.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  "required_cases_passed": 8,
+  "additional_cases_passed": 2
+}

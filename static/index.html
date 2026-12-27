@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceFlow | Voice AI Agent</title><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 16h3l3-8 4 16 3-8h5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>ServiceFlow</strong><small>Voice AI agent</small></div></div>
+ <nav><button data-panel="operations" class="active"><span class="navicon">◉</span> Operations</button><button data-panel="evidence"><span class="navicon">▤</span> Data &amp; traces</button><button data-panel="flow"><span class="navicon">⌘</span> Agent flow</button></nav>
+ <div class="side-bottom"><span class="pill simulated"><i></i> Simulation mode</span><p>Mock customers only.<br>No real phone calls.</p><div class="author"><span>PP</span><div>Prasad Patil<small>Shramii assignment</small></div></div></div>
+</aside>
+<main>
+<header class="heading"><div><div class="eyebrow">FIELD SERVICE / VISIT CONFIRMATION</div><h1>Tomorrow's dispatch</h1><p>Confirm visits, gather repair details, and build a safe technician schedule.</p></div><div class="actions"><button class="secondary" id="runSelected" disabled>Run selected case</button><button class="primary" id="runAll">▶ &nbsp; Run all 10 visits</button></div></header>
+<div class="notice" id="notice" role="status">Ready to simulate. Run the full queue to see all eight required test cases.</div>
+<section id="operations" class="panel">
+<div class="metrics">
+ <div class="metric"><span>Booked visits</span><strong id="booked">10</strong><small>3 technicians · 4 waitlisted</small></div>
+ <div class="metric"><span>Ready to dispatch</span><strong id="ready">—</strong><small class="green">Confirmed or waitlist assigned</small></div>
+ <div class="metric"><span>Human handoffs</span><strong id="human">—</strong><small class="amber">Not automatically dispatched</small></div>
+ <div class="metric"><span>Waitlist filled</span><strong id="filled">—</strong><small>Compatible released slots</small></div>
+</div>
+<div class="section-header"><div><h2>Technician schedule</h2><p id="serviceDate">Tomorrow · 4 two-hour slots per technician</p></div><div class="legend"><span><i class="dot green-bg"></i> Ready</span><span><i class="dot amber-bg"></i> Hold</span><span><i class="dot empty-bg"></i> Open</span></div></div>
+<div class="schedule card" id="schedule"></div>
+<div class="section-header"><div><h2>Call outcomes</h2><p>Select a case to inspect the transcript, structured JSON, and decision.</p></div><span class="pill" id="testBadge">8 required cases</span></div>
+<div class="workbench"><div class="card caselist" id="caselist"></div><div class="card detail" id="detail"><div class="placeholder">Select an example, then run the simulation.</div></div></div>
+<div class="section-header"><div><h2>Try your own response</h2><p>Text input is always available; speech recognition depends on your browser.</p></div></div>
+<div class="card custom"><label>Keypad response<select id="keypad"><option value="1">1 — Confirm</option><option value="2">2 — Cancel</option><option value="3">3 — Reschedule</option><option value="7">7 — Invalid</option><option value="">No answer</option></select></label><label class="grow">Customer reply (Hindi or English)<textarea id="customerText" maxlength="1500" rows="2" placeholder="Issue: fridge not cooling; Landmark: City Mall; Slot: 14:00-16:00"></textarea></label><div><label>Voice language<select id="voiceLang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></label><button class="secondary mic" id="mic">🎙 Speak</button></div><button class="primary" id="customRun" disabled>Run custom</button></div>
+</section>
+<section id="evidence" class="panel hidden">
+ <div class="section-header"><div><h2>Persistence &amp; audit evidence</h2><p>Relational booking state and flexible conversation records are separate.</p></div></div>
+ <div class="db-grid"><div class="card db"><span class="pill" id="sqlMode">Database not run</span><h3>PostgreSQL · schedule</h3><p>Normalized customers, visits, technicians, call responses, waitlist, and a unique technician/date/slot key.</p><pre id="sqlQuery">Run simulation to view the SQL query.</pre><div id="sqlRows"></div></div><div class="card db"><span class="pill" id="mongoMode">Database not run</span><h3>MongoDB · agent decisions</h3><p>Transcripts, Pydantic-validated JSON, FAQ sources, and handoff reasons in a document per case.</p><pre id="mongoQuery">db.agent_decisions.find({ human_required: true })</pre><pre id="mongoDocument">Run simulation to view a saved document.</pre></div></div>
+ <div class="card trace"><h3>Run trace</h3><p>Graph node path and run ID from the selected scenario. Hosted LangSmith traces require the user's API key; local trace exports are not hosted links.</p><div id="tracePath"></div><pre id="traceId">Run a case to generate a trace.</pre></div>
+</section>
+<section id="flow" class="panel hidden">
+ <div class="section-header"><div><h2>Agent orchestration</h2><p>LangGraph state carries the call, extracted details, retrieved sources, decision and transcript.</p></div></div>
+ <div class="card architecture"><div class="flow-row"><div class="flow-node"><b>Calling agent</b><small>DTMF simulation · all responses saved</small></div><span>→</span><div class="flow-node"><b>Detail agent</b><small>LangChain prompt · schema · RAG</small></div><span>→</span><div class="flow-node"><b>Decision agent</b><small>Rules · transactional capacity check</small></div></div><div class="flow-note">Cancel / no answer / wrong key bypass detail extraction. Valid confirmations and reschedules enter the detail agent.</div><div class="flow-row"><div class="flow-node alert"><b>Human handoff</b><small>Unclear · urgent · full · opt-out</small></div><span>→</span><div class="flow-node"><b>Persist</b><small>SQL response + MongoDB audit log</small></div><span>→</span><div class="flow-node"><b>Waitlist fill</b><small>FIFO compatible released slots</small></div></div><div class="flow-note">Clear decisions go directly to persistence; handoffs are routed explicitly. HOLD never counts as dispatch-ready.</div></div>
+ <div class="card trace"><h3>Knowledge base · example prices</h3><p>Inspection visit ₹299 (mock policy). Final repair and parts costs are not available, so the agent refuses to guess and escalates to a human.</p><div class="pill">FAQ-01 · FAQ-02 · FAQ-03 · FAQ-04</div></div>
+</section>
+<footer>ServiceFlow · AI/ML internship assignment · Built with LangGraph, LangChain, FastAPI, PostgreSQL &amp; MongoDB</footer>
+</main><script src="/static/app.js"></script></body></html>

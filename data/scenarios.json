@@ -1,0 +1,12 @@
+[
+ {"id":"case-01","visit_id":"V01","title":"Wrong key","key":"7","turns":[],"expected":"WRONG_KEY","expected_action":"HUMAN_HOLD","case":1},
+ {"id":"case-02","visit_id":"V02","title":"No answer","key":null,"turns":[],"expected":"NO_ANSWER","expected_action":"HUMAN_HOLD","case":2},
+ {"id":"case-03","visit_id":"V03","title":"Confirmation reversed","key":"1","turns":["Actually, I will not be home"],"expected":"CONFIRM","expected_action":"RELEASE_HUMAN","case":3},
+ {"id":"case-04","visit_id":"V04","title":"Vague preferred time","key":"1","turns":["Fridge not cooling; Landmark: near City Mall; Come sometime after lunch, maybe"],"expected":"CONFIRM","expected_action":"HUMAN_HOLD","case":4},
+ {"id":"case-05","visit_id":"V05","title":"Requested slot full","key":"3","turns":["Issue: washing machine not draining; Landmark: Lake Road; Slot: 11:00-13:00"],"expected":"RESCHEDULE","expected_action":"HUMAN_HOLD","case":5},
+ {"id":"case-06","visit_id":"V06","title":"Burning smell","key":"1","turns":["There is a burning smell from the microwave; Landmark: River Park; Slot: 11:00-13:00"],"expected":"CONFIRM","expected_action":"HUMAN_HOLD","case":6},
+ {"id":"case-07","visit_id":"V07","title":"Unknown repair charge","key":"1","turns":["How much will the repair cost?"],"expected":"CONFIRM","expected_action":"HUMAN_HOLD","case":7},
+ {"id":"case-08","visit_id":"V08","title":"Do not call again","key":"1","turns":["Do not call me again"],"expected":"CONFIRM","expected_action":"OPT_OUT_HOLD","case":8},
+ {"id":"case-09","visit_id":"V09","title":"Explicit cancellation","key":"2","turns":[],"expected":"CANCEL","expected_action":"RELEASE","case":9},
+ {"id":"case-10","visit_id":"V10","title":"Hindi confirmation","key":"1","turns":["समस्या: वॉशिंग मशीन पानी नहीं निकाल रही; पहचान: सिटी मॉल के पास; समय: 11:00-13:00"],"expected":"CONFIRM","expected_action":"CONFIRMED","case":10}
+]

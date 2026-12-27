@@ -1,0 +1,8 @@
+{
+  "homepage": 200,
+  "static_js": 200,
+  "scenarios": 10,
+  "case_05": "HUMAN_HOLD",
+  "custom_confirm": "CONFIRMED",
+  "unknown_case": 404
+}

@@ -1,0 +1,200 @@
+{
+  "status": "completed",
+  "run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+  "started_at": "2026-12-27T12:57:51.977578+00:00",
+  "finished_at": "2026-12-27T12:57:52.012191+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent",
+    "persist"
+  ],
+  "result": {
+    "case": 10,
+    "id": "case-10",
+    "title": "Hindi confirmation",
+    "visit_id": "V10",
+    "run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+    "call_response": "CONFIRM",
+    "action": "CONFIRMED",
+    "reason": "Complete details; original technician slot confirmed.",
+    "human_required": false,
+    "details": {
+      "appliance_problem": "वॉशिंग मशीन पानी नहीं निकाल रही",
+      "landmark": "सिटी मॉल के पास",
+      "preferred_slot": "11:00-13:00",
+      "language": "hi",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "कल की विजिट पक्की करने के लिए 1, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएं।"
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "कृपया उपकरण की समस्या, नजदीकी पहचान और अपना पसंदीदा दो घंटे का समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "समस्या: वॉशिंग मशीन पानी नहीं निकाल रही; पहचान: सिटी मॉल के पास; समय: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "Complete details; original technician slot confirmed."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.977760+00:00",
+      "name": "case-10-Hindi confirmation"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-306a-74b3-bc91-8d8d42e4fef2",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:51.978886+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3071-73b5-a781-51bdf03fa31f",
+      "parent_run_id": "01a2b794-306a-74b3-bc91-8d8d42e4fef2",
+      "time": "2026-12-27T12:57:51.985119+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3071-73b5-a781-51bdf03fa31f",
+      "parent_run_id": "01a2b794-306a-74b3-bc91-8d8d42e4fef2",
+      "time": "2026-12-27T12:57:51.985177+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-306a-74b3-bc91-8d8d42e4fef2",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:51.985208+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3071-73b5-a781-51be088bcd34",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:51.985704+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "parent_run_id": "01a2b794-3071-73b5-a781-51be088bcd34",
+      "time": "2026-12-27T12:57:51.986938+00:00",
+      "name": "structured_details_mock"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3073-770d-9560-934c35c8b578",
+      "parent_run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "time": "2026-12-27T12:57:51.987105+00:00",
+      "name": "ChatPromptTemplate"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3073-770d-9560-934c35c8b578",
+      "parent_run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "time": "2026-12-27T12:57:51.987407+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3073-770d-9560-934d6f818092",
+      "parent_run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "time": "2026-12-27T12:57:51.987522+00:00",
+      "name": "RunnableLambda"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3073-770d-9560-934d6f818092",
+      "parent_run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "time": "2026-12-27T12:57:51.990976+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3072-726e-a76e-3889a4a2e2af",
+      "parent_run_id": "01a2b794-3071-73b5-a781-51be088bcd34",
+      "time": "2026-12-27T12:57:51.991018+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3071-73b5-a781-51be088bcd34",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:51.991151+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3079-76d6-99e6-725b58c9c66a",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:51.993361+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3080-7226-92c5-e1a5381da8d8",
+      "parent_run_id": "01a2b794-3079-76d6-99e6-725b58c9c66a",
+      "time": "2026-12-27T12:57:52.000252+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3080-7226-92c5-e1a5381da8d8",
+      "parent_run_id": "01a2b794-3079-76d6-99e6-725b58c9c66a",
+      "time": "2026-12-27T12:57:52.000319+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3079-76d6-99e6-725b58c9c66a",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:52.000355+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3081-75fe-bb09-ccf07e469706",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:52.001519+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3081-75fe-bb09-ccf07e469706",
+      "parent_run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "time": "2026-12-27T12:57:52.006626+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:52.012119+00:00"
+    }
+  ]
+}

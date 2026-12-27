@@ -1,0 +1,157 @@
+{
+  "status": "completed",
+  "run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+  "started_at": "2026-12-27T12:57:51.596005+00:00",
+  "finished_at": "2026-12-27T12:57:51.664772+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "decision_agent",
+    "human_handoff",
+    "persist"
+  ],
+  "result": {
+    "case": 2,
+    "id": "case-02",
+    "title": "No answer",
+    "visit_id": "V02",
+    "run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+    "call_response": "NO_ANSWER",
+    "action": "HUMAN_HOLD",
+    "reason": "No answer; reserve but do not dispatch.",
+    "human_required": true,
+    "details": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "[No answer]"
+      },
+      {
+        "role": "agent",
+        "text": "No answer recorded; no dispatch confirmation."
+      },
+      {
+        "role": "agent",
+        "text": "No answer; reserve but do not dispatch."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.599429+00:00",
+      "name": "case-02-No answer"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2ef4-7289-9646-0441d5c49faa",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.604050+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f00-72db-83ff-fd8e7c87cd2b",
+      "parent_run_id": "01a2b794-2ef4-7289-9646-0441d5c49faa",
+      "time": "2026-12-27T12:57:51.618162+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f00-72db-83ff-fd8e7c87cd2b",
+      "parent_run_id": "01a2b794-2ef4-7289-9646-0441d5c49faa",
+      "time": "2026-12-27T12:57:51.618267+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2ef4-7289-9646-0441d5c49faa",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.618308+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f02-7640-8deb-b92222d46955",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.618789+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f1f-751e-baaa-29c7d96b4f08",
+      "parent_run_id": "01a2b794-2f02-7640-8deb-b92222d46955",
+      "time": "2026-12-27T12:57:51.647214+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f1f-751e-baaa-29c7d96b4f08",
+      "parent_run_id": "01a2b794-2f02-7640-8deb-b92222d46955",
+      "time": "2026-12-27T12:57:51.648019+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f02-7640-8deb-b92222d46955",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.648107+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f20-714f-b382-327f2a9d4c79",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.657049+00:00",
+      "name": "human_handoff"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f20-714f-b382-327f2a9d4c79",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.657231+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f29-7756-9133-b7c3ad7201be",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.657781+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f29-7756-9133-b7c3ad7201be",
+      "parent_run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "time": "2026-12-27T12:57:51.664404+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.664727+00:00"
+    }
+  ]
+}

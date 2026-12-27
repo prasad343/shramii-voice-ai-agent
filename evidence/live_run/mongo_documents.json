@@ -1,0 +1,603 @@
+[
+  {
+    "_id": "V01",
+    "run_id": "5c587edf-cf11-4338-bf4c-dc6a68195769",
+    "scenario": "case-01",
+    "customer_id": "C01",
+    "call_response": "WRONG_KEY",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "7"
+      },
+      {
+        "role": "agent",
+        "text": "Invalid option. Please press 1, 2 or 3."
+      },
+      {
+        "role": "agent",
+        "text": "No valid selection; a human will review."
+      },
+      {
+        "role": "agent",
+        "text": "Invalid keypad response; reserve but do not dispatch."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "Invalid keypad response; reserve but do not dispatch.",
+    "graph_path": [
+      "calling_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V02",
+    "run_id": "5df33228-583c-4088-9d33-c3a9b2135a79",
+    "scenario": "case-02",
+    "customer_id": "C02",
+    "call_response": "NO_ANSWER",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "[No answer]"
+      },
+      {
+        "role": "agent",
+        "text": "No answer recorded; no dispatch confirmation."
+      },
+      {
+        "role": "agent",
+        "text": "No answer; reserve but do not dispatch."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "No answer; reserve but do not dispatch.",
+    "graph_path": [
+      "calling_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V03",
+    "run_id": "8deadf2e-98bc-4fd9-b916-55e9b34d7240",
+    "scenario": "case-03",
+    "customer_id": "C03",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Actually, I will not be home"
+      },
+      {
+        "role": "agent",
+        "text": "Customer explicitly unavailable; release original slot and request human rescheduling."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unavailable",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "RELEASE_HUMAN",
+    "human_required": true,
+    "reason": "Customer explicitly unavailable; release original slot and request human rescheduling.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V04",
+    "run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+    "scenario": "case-04",
+    "customer_id": "C04",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Fridge not cooling; Landmark: near City Mall; Come sometime after lunch, maybe"
+      },
+      {
+        "role": "agent",
+        "text": "Could you clarify: exact two-hour slot? I won't confirm an uncertain appointment."
+      },
+      {
+        "role": "agent",
+        "text": "Required details incomplete or preferred time ambiguous; request clarification."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "Fridge not cooling",
+      "landmark": "near City Mall",
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "Required details incomplete or preferred time ambiguous; request clarification.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V05",
+    "run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+    "scenario": "case-05",
+    "customer_id": "C05",
+    "call_response": "RESCHEDULE",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "I'll check available time windows."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Issue: washing machine not draining; Landmark: Lake Road; Slot: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "All technicians occupied at 11:00-13:00; keep original reservation on hold."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "washing machine not draining",
+      "landmark": "Lake Road",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "All technicians occupied at 11:00-13:00; keep original reservation on hold.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V06",
+    "run_id": "40e056f4-ec8e-49c5-9d48-8855135a8c8b",
+    "scenario": "case-06",
+    "customer_id": "C06",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "There is a burning smell from the microwave; Landmark: River Park; Slot: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "For safety, stop using the appliance. If there is immediate danger, contact local emergency services. I will escalate this urgently."
+      },
+      {
+        "role": "agent",
+        "text": "Urgent appliance hazard; stop normal dispatch and escalate to a human."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "There is a burning smell from the microwave",
+      "landmark": "River Park",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": true,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "Urgent appliance hazard; stop normal dispatch and escalate to a human.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V07",
+    "run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+    "scenario": "case-07",
+    "customer_id": "C07",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "role": "agent",
+        "text": "I could not find a verified answer in our FAQ. A human will follow up."
+      },
+      {
+        "role": "agent",
+        "text": "FAQ contains no verified repair quote; no invented price; human follow-up."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": "How much will the repair cost?"
+    },
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "FAQ contains no verified repair quote; no invented price; human follow-up.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V08",
+    "run_id": "1d474ea6-2acc-486d-b8f5-ffc8a949d70e",
+    "scenario": "case-08",
+    "customer_id": "C08",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Do not call me again"
+      },
+      {
+        "role": "agent",
+        "text": "Understood. We will not make further automated calls."
+      },
+      {
+        "role": "agent",
+        "text": "Opt-out recorded; suppress automated calls and retain visit for human review."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": true,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "OPT_OUT_HOLD",
+    "human_required": true,
+    "reason": "Opt-out recorded; suppress automated calls and retain visit for human review.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V09",
+    "run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+    "scenario": "case-09",
+    "customer_id": "C09",
+    "call_response": "CANCEL",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "2"
+      },
+      {
+        "role": "agent",
+        "text": "Your cancellation request is recorded."
+      },
+      {
+        "role": "agent",
+        "text": "Explicit cancellation frees the technician slot."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "RELEASE",
+    "human_required": false,
+    "reason": "Explicit cancellation frees the technician slot.",
+    "graph_path": [
+      "calling_agent",
+      "decision_agent",
+      "persist"
+    ]
+  },
+  {
+    "_id": "V10",
+    "run_id": "428b639c-3d9e-42ad-aa1d-87b96aceb336",
+    "scenario": "case-10",
+    "customer_id": "C10",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "कल की विजिट पक्की करने के लिए 1, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएं।"
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "कृपया उपकरण की समस्या, नजदीकी पहचान और अपना पसंदीदा दो घंटे का समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "समस्या: वॉशिंग मशीन पानी नहीं निकाल रही; पहचान: सिटी मॉल के पास; समय: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "Complete details; original technician slot confirmed."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "वॉशिंग मशीन पानी नहीं निकाल रही",
+      "landmark": "सिटी मॉल के पास",
+      "preferred_slot": "11:00-13:00",
+      "language": "hi",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "retrieved_faq": [],
+    "decision": "CONFIRMED",
+    "human_required": false,
+    "reason": "Complete details; original technician slot confirmed.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "persist"
+    ]
+  },
+  {
+    "_id": "WAIT-W01",
+    "run_id": "batch",
+    "scenario": "waitlist-fill",
+    "customer_id": null,
+    "call_response": "PREAUTHORIZED_MOCK_WAITLIST",
+    "transcript": [],
+    "extracted_json": {
+      "preferred_slot": "14:00-16:00"
+    },
+    "retrieved_faq": [],
+    "decision": "WAITLIST_ASSIGNED",
+    "human_required": false,
+    "reason": "Earliest compatible pre-authorized mock waiting-list request.",
+    "graph_path": [
+      "decision_agent",
+      "waitlist_fill"
+    ]
+  },
+  {
+    "_id": "WAIT-W02",
+    "run_id": "batch",
+    "scenario": "waitlist-fill",
+    "customer_id": null,
+    "call_response": "PREAUTHORIZED_MOCK_WAITLIST",
+    "transcript": [],
+    "extracted_json": {
+      "preferred_slot": "09:00-11:00"
+    },
+    "retrieved_faq": [],
+    "decision": "WAITLIST_ASSIGNED",
+    "human_required": false,
+    "reason": "Earliest compatible pre-authorized mock waiting-list request.",
+    "graph_path": [
+      "decision_agent",
+      "waitlist_fill"
+    ]
+  }
+]

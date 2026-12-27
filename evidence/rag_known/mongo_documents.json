@@ -1,0 +1,61 @@
+[
+  {
+    "_id": "V10",
+    "run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+    "scenario": "rag-known",
+    "customer_id": "C10",
+    "call_response": "CONFIRM",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "कल की विजिट पक्की करने के लिए 1, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएं।"
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "कृपया उपकरण की समस्या, नजदीकी पहचान और अपना पसंदीदा दो घंटे का समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Issue: washing machine not draining; Landmark: City Mall; Slot: 11:00-13:00; What is the inspection fee?"
+      },
+      {
+        "role": "agent",
+        "text": "The mock inspection fee is ₹299. It covers the diagnostic visit only, not repairs or parts. [Source: FAQ-02]"
+      },
+      {
+        "role": "agent",
+        "text": "Complete details; original technician slot confirmed."
+      }
+    ],
+    "extracted_json": {
+      "appliance_problem": "washing machine not draining",
+      "landmark": "City Mall",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": "What is the inspection fee?"
+    },
+    "retrieved_faq": [
+      "FAQ-02"
+    ],
+    "decision": "CONFIRMED",
+    "human_required": false,
+    "reason": "Complete details; original technician slot confirmed.",
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "persist"
+    ]
+  }
+]

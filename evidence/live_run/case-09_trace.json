@@ -1,0 +1,138 @@
+{
+  "status": "completed",
+  "run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+  "started_at": "2026-12-27T12:57:51.955446+00:00",
+  "finished_at": "2026-12-27T12:57:51.976481+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "decision_agent",
+    "persist"
+  ],
+  "result": {
+    "case": 9,
+    "id": "case-09",
+    "title": "Explicit cancellation",
+    "visit_id": "V09",
+    "run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+    "call_response": "CANCEL",
+    "action": "RELEASE",
+    "reason": "Explicit cancellation frees the technician slot.",
+    "human_required": false,
+    "details": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "2"
+      },
+      {
+        "role": "agent",
+        "text": "Your cancellation request is recorded."
+      },
+      {
+        "role": "agent",
+        "text": "Explicit cancellation frees the technician slot."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "decision_agent",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.955735+00:00",
+      "name": "case-09-Explicit cancellation"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3055-7776-aa17-62314eb0e70a",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.957982+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3059-7240-93dc-01f9db894ff3",
+      "parent_run_id": "01a2b794-3055-7776-aa17-62314eb0e70a",
+      "time": "2026-12-27T12:57:51.961213+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3059-7240-93dc-01f9db894ff3",
+      "parent_run_id": "01a2b794-3055-7776-aa17-62314eb0e70a",
+      "time": "2026-12-27T12:57:51.961259+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3055-7776-aa17-62314eb0e70a",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.961289+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-305a-70bf-aec8-aba685c85ef7",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.962038+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3062-727b-b437-d4ac8aa72c71",
+      "parent_run_id": "01a2b794-305a-70bf-aec8-aba685c85ef7",
+      "time": "2026-12-27T12:57:51.970175+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3062-727b-b437-d4ac8aa72c71",
+      "parent_run_id": "01a2b794-305a-70bf-aec8-aba685c85ef7",
+      "time": "2026-12-27T12:57:51.970228+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-305a-70bf-aec8-aba685c85ef7",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.970258+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3062-727b-b437-d4adfb6867a4",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.970860+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3062-727b-b437-d4adfb6867a4",
+      "parent_run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "time": "2026-12-27T12:57:51.976133+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "8457f29b-21b6-4fe3-9642-e5119a7b8ed9",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.976438+00:00"
+    }
+  ]
+}

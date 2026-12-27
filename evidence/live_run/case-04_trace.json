@@ -1,0 +1,223 @@
+{
+  "status": "completed",
+  "run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+  "started_at": "2026-12-27T12:57:51.730491+00:00",
+  "finished_at": "2026-12-27T12:57:51.771004+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent",
+    "human_handoff",
+    "persist"
+  ],
+  "result": {
+    "case": 4,
+    "id": "case-04",
+    "title": "Vague preferred time",
+    "visit_id": "V04",
+    "run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+    "call_response": "CONFIRM",
+    "action": "HUMAN_HOLD",
+    "reason": "Required details incomplete or preferred time ambiguous; request clarification.",
+    "human_required": true,
+    "details": {
+      "appliance_problem": "Fridge not cooling",
+      "landmark": "near City Mall",
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Fridge not cooling; Landmark: near City Mall; Come sometime after lunch, maybe"
+      },
+      {
+        "role": "agent",
+        "text": "Could you clarify: exact two-hour slot? I won't confirm an uncertain appointment."
+      },
+      {
+        "role": "agent",
+        "text": "Required details incomplete or preferred time ambiguous; request clarification."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.730717+00:00",
+      "name": "case-04-Vague preferred time"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f78-74e5-aa03-23e05b7ea087",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.736816+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f80-7200-9863-d251a4256c19",
+      "parent_run_id": "01a2b794-2f78-74e5-aa03-23e05b7ea087",
+      "time": "2026-12-27T12:57:51.744799+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f80-7200-9863-d251a4256c19",
+      "parent_run_id": "01a2b794-2f78-74e5-aa03-23e05b7ea087",
+      "time": "2026-12-27T12:57:51.744855+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f78-74e5-aa03-23e05b7ea087",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.744888+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f82-7493-96a5-d01ce8fd2d95",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.746318+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01ce8fd2d95",
+      "time": "2026-12-27T12:57:51.746499+00:00",
+      "name": "structured_details_mock"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f82-7493-96a5-d01eccaf0f9b",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "time": "2026-12-27T12:57:51.746604+00:00",
+      "name": "ChatPromptTemplate"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f82-7493-96a5-d01eccaf0f9b",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "time": "2026-12-27T12:57:51.746870+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f85-700d-a3cd-5b517d73eaed",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "time": "2026-12-27T12:57:51.749786+00:00",
+      "name": "RunnableLambda"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f85-700d-a3cd-5b517d73eaed",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "time": "2026-12-27T12:57:51.750179+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f82-7493-96a5-d01dc82154af",
+      "parent_run_id": "01a2b794-2f82-7493-96a5-d01ce8fd2d95",
+      "time": "2026-12-27T12:57:51.750204+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f82-7493-96a5-d01ce8fd2d95",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.750655+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f87-7786-9531-72a7691e3f1d",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.752003+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f93-7180-bffb-70a2245c2262",
+      "parent_run_id": "01a2b794-2f87-7786-9531-72a7691e3f1d",
+      "time": "2026-12-27T12:57:51.763102+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f93-7180-bffb-70a2245c2262",
+      "parent_run_id": "01a2b794-2f87-7786-9531-72a7691e3f1d",
+      "time": "2026-12-27T12:57:51.763171+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f87-7786-9531-72a7691e3f1d",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.763206+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f94-74cd-8684-859083887244",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.764816+00:00",
+      "name": "human_handoff"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f94-74cd-8684-859083887244",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.765427+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f95-713a-a045-e136c00d8f3d",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.765822+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f95-713a-a045-e136c00d8f3d",
+      "parent_run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "time": "2026-12-27T12:57:51.770615+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "9428775d-535a-4290-9513-9ad706326c9d",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.770955+00:00"
+    }
+  ]
+}

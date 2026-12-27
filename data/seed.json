@@ -1,0 +1,21 @@
+{
+  "technicians": [{"id":"T1","name":"Aarav"},{"id":"T2","name":"Meera"},{"id":"T3","name":"Kabir"}],
+  "visits": [
+    {"id":"V01","customer":"C01","name":"Anaya M.","language":"en","appliance":"Refrigerator","tech":"T1","slot":"09:00-11:00"},
+    {"id":"V02","customer":"C02","name":"Dev R.","language":"en","appliance":"Washing machine","tech":"T1","slot":"11:00-13:00"},
+    {"id":"V03","customer":"C03","name":"Ishaan K.","language":"en","appliance":"Air conditioner","tech":"T1","slot":"14:00-16:00"},
+    {"id":"V04","customer":"C04","name":"Kavya S.","language":"en","appliance":"Refrigerator","tech":"T1","slot":"16:00-18:00"},
+    {"id":"V05","customer":"C05","name":"Rohan P.","language":"en","appliance":"Washing machine","tech":"T2","slot":"09:00-11:00"},
+    {"id":"V06","customer":"C06","name":"Nisha D.","language":"en","appliance":"Microwave","tech":"T2","slot":"11:00-13:00"},
+    {"id":"V07","customer":"C07","name":"Vivaan J.","language":"en","appliance":"Refrigerator","tech":"T2","slot":"14:00-16:00"},
+    {"id":"V08","customer":"C08","name":"Sana B.","language":"en","appliance":"Air conditioner","tech":"T2","slot":"16:00-18:00"},
+    {"id":"V09","customer":"C09","name":"Arjun T.","language":"en","appliance":"Microwave","tech":"T3","slot":"09:00-11:00"},
+    {"id":"V10","customer":"C10","name":"Diya V.","language":"hi","appliance":"Washing machine","tech":"T3","slot":"11:00-13:00"}
+  ],
+  "waitlist":[
+    {"id":"W01","customer":"C11","name":"Tara G.","language":"en","slot":"14:00-16:00","priority":1},
+    {"id":"W02","customer":"C12","name":"Neil A.","language":"hi","slot":"09:00-11:00","priority":2},
+    {"id":"W03","customer":"C13","name":"Maya F.","language":"en","slot":"11:00-13:00","priority":3},
+    {"id":"W04","customer":"C14","name":"Reyansh L.","language":"en","slot":"14:00-16:00","priority":4}
+  ]
+}

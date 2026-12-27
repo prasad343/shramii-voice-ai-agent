@@ -1,0 +1,238 @@
+{
+  "status": "completed",
+  "run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+  "started_at": "2026-12-27T12:57:51.885748+00:00",
+  "finished_at": "2026-12-27T12:57:51.916112+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent",
+    "human_handoff",
+    "persist"
+  ],
+  "result": {
+    "case": 7,
+    "id": "case-07",
+    "title": "Unknown repair charge",
+    "visit_id": "V07",
+    "run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+    "call_response": "CONFIRM",
+    "action": "HUMAN_HOLD",
+    "reason": "FAQ contains no verified repair quote; no invented price; human follow-up.",
+    "human_required": true,
+    "details": {
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": "How much will the repair cost?"
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "role": "agent",
+        "text": "I could not find a verified answer in our FAQ. A human will follow up."
+      },
+      {
+        "role": "agent",
+        "text": "FAQ contains no verified repair quote; no invented price; human follow-up."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.890486+00:00",
+      "name": "case-07-Unknown repair charge"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3013-72d8-9660-87b67ee5b9ce",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.891527+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301a-71da-afe7-bbb93ebbabbd",
+      "parent_run_id": "01a2b794-3013-72d8-9660-87b67ee5b9ce",
+      "time": "2026-12-27T12:57:51.898813+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301a-71da-afe7-bbb93ebbabbd",
+      "parent_run_id": "01a2b794-3013-72d8-9660-87b67ee5b9ce",
+      "time": "2026-12-27T12:57:51.898922+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3013-72d8-9660-87b67ee5b9ce",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.898960+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.899373+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "time": "2026-12-27T12:57:51.899600+00:00",
+      "name": "structured_details_mock"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301b-73ea-96c9-38e70acc255e",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "time": "2026-12-27T12:57:51.899735+00:00",
+      "name": "ChatPromptTemplate"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301b-73ea-96c9-38e70acc255e",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "time": "2026-12-27T12:57:51.901255+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301d-742c-8332-adb878da0965",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "time": "2026-12-27T12:57:51.901392+00:00",
+      "name": "RunnableLambda"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301d-742c-8332-adb878da0965",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "time": "2026-12-27T12:57:51.901667+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301b-73ea-96c9-38e65e49ebe6",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "time": "2026-12-27T12:57:51.901688+00:00"
+    },
+    {
+      "event": "retriever_start",
+      "run_id": "01a2b794-301e-76da-8845-3e300a8778e5",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "time": "2026-12-27T12:57:51.902098+00:00",
+      "name": "faq_retrieval",
+      "query": "How much will the repair cost?"
+    },
+    {
+      "event": "retriever_end",
+      "run_id": "01a2b794-301e-76da-8845-3e300a8778e5",
+      "parent_run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "time": "2026-12-27T12:57:51.902128+00:00",
+      "document_ids": []
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301b-73ea-96c9-38e542d10bd3",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.902204+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-301e-76da-8845-3e319479735f",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.902640+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a6c16ba561",
+      "parent_run_id": "01a2b794-301e-76da-8845-3e319479735f",
+      "time": "2026-12-27T12:57:51.908036+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a6c16ba561",
+      "parent_run_id": "01a2b794-301e-76da-8845-3e319479735f",
+      "time": "2026-12-27T12:57:51.908088+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-301e-76da-8845-3e319479735f",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.908117+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a7ad23cb41",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.908522+00:00",
+      "name": "human_handoff"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a7ad23cb41",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.908584+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a8cf6fa100",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.908865+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-3024-7294-bfbd-d0a8cf6fa100",
+      "parent_run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "time": "2026-12-27T12:57:51.915640+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "860af197-d007-4f6c-b104-cfdd22de5fb1",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.916071+00:00"
+    }
+  ]
+}

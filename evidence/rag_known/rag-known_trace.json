@@ -1,0 +1,223 @@
+{
+  "status": "completed",
+  "run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+  "started_at": "2026-12-27T13:02:51.310538+00:00",
+  "finished_at": "2026-12-27T13:02:52.554848+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent",
+    "persist"
+  ],
+  "result": {
+    "case": 10,
+    "id": "rag-known",
+    "title": "Grounded inspection fee",
+    "visit_id": "V10",
+    "run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+    "call_response": "CONFIRM",
+    "action": "CONFIRMED",
+    "reason": "Complete details; original technician slot confirmed.",
+    "human_required": false,
+    "details": {
+      "appliance_problem": "washing machine not draining",
+      "landmark": "City Mall",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": "What is the inspection fee?"
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "कल की विजिट पक्की करने के लिए 1, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएं।"
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. I will collect your visit details."
+      },
+      {
+        "role": "agent",
+        "text": "कृपया उपकरण की समस्या, नजदीकी पहचान और अपना पसंदीदा दो घंटे का समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Issue: washing machine not draining; Landmark: City Mall; Slot: 11:00-13:00; What is the inspection fee?"
+      },
+      {
+        "role": "agent",
+        "text": "The mock inspection fee is ₹299. It covers the diagnostic visit only, not repairs or parts. [Source: FAQ-02]"
+      },
+      {
+        "role": "agent",
+        "text": "Complete details; original technician slot confirmed."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "persist"
+    ],
+    "retrieved_faq": [
+      "FAQ-02"
+    ],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "parent_run_id": null,
+      "time": "2026-12-27T13:02:51.327429+00:00",
+      "name": "rag-known-Grounded inspection fee"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c1dc-7575-9d53-d8305208dd8b",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:51.356773+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c4f4-71c9-867a-5ea8fce24213",
+      "parent_run_id": "01a2b798-c1dc-7575-9d53-d8305208dd8b",
+      "time": "2026-12-27T13:02:52.148370+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c4f4-71c9-867a-5ea8fce24213",
+      "parent_run_id": "01a2b798-c1dc-7575-9d53-d8305208dd8b",
+      "time": "2026-12-27T13:02:52.148494+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c1dc-7575-9d53-d8305208dd8b",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.148578+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.150213+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "time": "2026-12-27T13:02:52.150573+00:00",
+      "name": "structured_details_mock"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c4fb-77a0-a3d0-a79f8984ea42",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "time": "2026-12-27T13:02:52.155861+00:00",
+      "name": "ChatPromptTemplate"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c4fb-77a0-a3d0-a79f8984ea42",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "time": "2026-12-27T13:02:52.156660+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c4fd-7598-ae21-0ba6c56c0d88",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "time": "2026-12-27T13:02:52.157158+00:00",
+      "name": "RunnableLambda"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c4fd-7598-ae21-0ba6c56c0d88",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "time": "2026-12-27T13:02:52.166091+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c4f6-71b2-92ad-6cd9f050bf0e",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "time": "2026-12-27T13:02:52.166156+00:00"
+    },
+    {
+      "event": "retriever_start",
+      "run_id": "01a2b798-c50b-7291-b85d-f0e56a9b3432",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "time": "2026-12-27T13:02:52.171366+00:00",
+      "name": "faq_retrieval",
+      "query": "What is the inspection fee?"
+    },
+    {
+      "event": "retriever_end",
+      "run_id": "01a2b798-c50b-7291-b85d-f0e56a9b3432",
+      "parent_run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "time": "2026-12-27T13:02:52.171462+00:00",
+      "document_ids": [
+        "FAQ-02"
+      ]
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c4f6-71b2-92ad-6cd89d91f79c",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.171827+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c50d-7114-80a5-18dc28fabcec",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.173993+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c67c-7342-ab81-8620919c6b6d",
+      "parent_run_id": "01a2b798-c50d-7114-80a5-18dc28fabcec",
+      "time": "2026-12-27T13:02:52.540786+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c67c-7342-ab81-8620919c6b6d",
+      "parent_run_id": "01a2b798-c50d-7114-80a5-18dc28fabcec",
+      "time": "2026-12-27T13:02:52.540865+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c50d-7114-80a5-18dc28fabcec",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.540961+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b798-c67d-7721-89d4-24fbdf6d097c",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.541923+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b798-c67d-7721-89d4-24fbdf6d097c",
+      "parent_run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "time": "2026-12-27T13:02:52.554279+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "0832fc19-6df1-4cec-bddd-a1a5101364af",
+      "parent_run_id": null,
+      "time": "2026-12-27T13:02:52.554780+00:00"
+    }
+  ]
+}

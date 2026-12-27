@@ -1,0 +1,219 @@
+{
+  "status": "completed",
+  "run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+  "started_at": "2026-12-27T12:57:51.773378+00:00",
+  "finished_at": "2026-12-27T12:57:51.825290+00:00",
+  "local_only": true,
+  "nodes": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent",
+    "human_handoff",
+    "persist"
+  ],
+  "result": {
+    "case": 5,
+    "id": "case-05",
+    "title": "Requested slot full",
+    "visit_id": "V05",
+    "run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+    "call_response": "RESCHEDULE",
+    "action": "HUMAN_HOLD",
+    "reason": "All technicians occupied at 11:00-13:00; keep original reservation on hold.",
+    "human_required": true,
+    "details": {
+      "appliance_problem": "washing machine not draining",
+      "landmark": "Lake Road",
+      "preferred_slot": "11:00-13:00",
+      "language": "en",
+      "availability": "unknown",
+      "urgency": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "I'll check available time windows."
+      },
+      {
+        "role": "agent",
+        "text": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour slot."
+      },
+      {
+        "role": "customer",
+        "text": "Issue: washing machine not draining; Landmark: Lake Road; Slot: 11:00-13:00"
+      },
+      {
+        "role": "agent",
+        "text": "All technicians occupied at 11:00-13:00; keep original reservation on hold."
+      },
+      {
+        "role": "system",
+        "text": "Queued for human review. No automated dispatch on HOLD."
+      }
+    ],
+    "graph_path": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff",
+      "persist"
+    ],
+    "retrieved_faq": [],
+    "passed": true
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.774425+00:00",
+      "name": "case-05-Requested slot full"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2f9f-7575-b9c6-834d87d546d1",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.775373+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fa6-7090-bedb-ee9a51189f68",
+      "parent_run_id": "01a2b794-2f9f-7575-b9c6-834d87d546d1",
+      "time": "2026-12-27T12:57:51.782574+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fa6-7090-bedb-ee9a51189f68",
+      "parent_run_id": "01a2b794-2f9f-7575-b9c6-834d87d546d1",
+      "time": "2026-12-27T12:57:51.782630+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2f9f-7575-b9c6-834d87d546d1",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.782662+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9dfac9ac08",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.783175+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9dfac9ac08",
+      "time": "2026-12-27T12:57:51.783365+00:00",
+      "name": "structured_details_mock"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9f5a563319",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "time": "2026-12-27T12:57:51.783472+00:00",
+      "name": "ChatPromptTemplate"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9f5a563319",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "time": "2026-12-27T12:57:51.785241+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fa9-73b1-8a78-62da7de361d0",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "time": "2026-12-27T12:57:51.785381+00:00",
+      "name": "RunnableLambda"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fa9-73b1-8a78-62da7de361d0",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "time": "2026-12-27T12:57:51.785627+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9e6872ee85",
+      "parent_run_id": "01a2b794-2fa7-77c0-94e6-2c9dfac9ac08",
+      "time": "2026-12-27T12:57:51.785648+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fa7-77c0-94e6-2c9dfac9ac08",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.785748+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2faa-716b-b28c-4432a582ce69",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.786198+00:00",
+      "name": "decision_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fc0-72c6-89b7-a642f1ded139",
+      "parent_run_id": "01a2b794-2faa-716b-b28c-4432a582ce69",
+      "time": "2026-12-27T12:57:51.808703+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fc0-72c6-89b7-a642f1ded139",
+      "parent_run_id": "01a2b794-2faa-716b-b28c-4432a582ce69",
+      "time": "2026-12-27T12:57:51.808774+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2faa-716b-b28c-4432a582ce69",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.808811+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fc4-715f-8cb2-05e35549b16b",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.812779+00:00",
+      "name": "human_handoff"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fc4-715f-8cb2-05e35549b16b",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.812868+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b794-2fc5-7638-ad4c-524ba5b0a6d6",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.813270+00:00",
+      "name": "persist"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b794-2fc5-7638-ad4c-524ba5b0a6d6",
+      "parent_run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "time": "2026-12-27T12:57:51.823051+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "c2818e13-c628-4a69-b0b6-e7e38914842b",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:57:51.824086+00:00"
+    }
+  ]
+}

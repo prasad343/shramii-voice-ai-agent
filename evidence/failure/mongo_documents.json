@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "V10",
+    "run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+    "scenario": "controlled-failure",
+    "customer_id": "C10",
+    "call_response": "ERROR",
+    "transcript": [
+      {
+        "role": "system",
+        "text": "Agent execution failed (RuntimeError); original slot held for human review."
+      }
+    ],
+    "extracted_json": {},
+    "retrieved_faq": [],
+    "decision": "HUMAN_HOLD",
+    "human_required": true,
+    "reason": "Agent execution failed (RuntimeError); original slot held for human review.",
+    "graph_path": [
+      "exception_handler",
+      "human_handoff"
+    ]
+  }
+]

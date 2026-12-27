@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+  "started_at": "2026-12-27T12:59:32.233741+00:00",
+  "finished_at": "2026-12-27T12:59:32.293355+00:00",
+  "local_only": true,
+  "error": "Controlled detail-provider timeout for failed trace (simulation)",
+  "result": {
+    "case": 10,
+    "id": "controlled-failure",
+    "title": "Controlled provider failure",
+    "visit_id": "V10",
+    "run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+    "action": "HUMAN_HOLD",
+    "reason": "Agent execution failed (RuntimeError); original slot held for human review.",
+    "human_required": true,
+    "details": {},
+    "transcript": [
+      {
+        "role": "system",
+        "text": "Agent execution failed (RuntimeError); original slot held for human review."
+      }
+    ],
+    "graph_path": [],
+    "passed": false,
+    "error": "RuntimeError"
+  },
+  "callback_events": [
+    {
+      "event": "chain_start",
+      "run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:59:32.239367+00:00",
+      "name": "controlled-failure-Controlled provider failure"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b795-b813-7091-b4fb-1b0013c85e80",
+      "parent_run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "time": "2026-12-27T12:59:32.243759+00:00",
+      "name": "calling_agent"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b795-b822-71ef-b4ef-af2362bf85e4",
+      "parent_run_id": "01a2b795-b813-7091-b4fb-1b0013c85e80",
+      "time": "2026-12-27T12:59:32.258177+00:00",
+      "name": "RunnableCallable"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b795-b822-71ef-b4ef-af2362bf85e4",
+      "parent_run_id": "01a2b795-b813-7091-b4fb-1b0013c85e80",
+      "time": "2026-12-27T12:59:32.258413+00:00"
+    },
+    {
+      "event": "chain_end",
+      "run_id": "01a2b795-b813-7091-b4fb-1b0013c85e80",
+      "parent_run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "time": "2026-12-27T12:59:32.258546+00:00"
+    },
+    {
+      "event": "chain_start",
+      "run_id": "01a2b795-b823-76d4-b044-94acf4fcb256",
+      "parent_run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "time": "2026-12-27T12:59:32.259769+00:00",
+      "name": "detail_agent"
+    },
+    {
+      "event": "chain_error",
+      "run_id": "01a2b795-b823-76d4-b044-94acf4fcb256",
+      "parent_run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "time": "2026-12-27T12:59:32.259876+00:00",
+      "error": "RuntimeError",
+      "message": "Controlled detail-provider timeout for failed trace (simulation)"
+    },
+    {
+      "event": "chain_error",
+      "run_id": "6429f755-49b2-491a-865c-a00854a6e9ad",
+      "parent_run_id": null,
+      "time": "2026-12-27T12:59:32.260036+00:00",
+      "error": "RuntimeError",
+      "message": "Controlled detail-provider timeout for failed trace (simulation)"
+    }
+  ]
+}
