@@ -9,7 +9,7 @@ from .graph import build_graph
 from .tracing import LocalTrace
 
 def scenarios():
-    return [Scenario.model_validate(s) for s in json.loads((DATA/"scenarios.json").read_text())]
+    return [Scenario.model_validate(s) for s in json.loads((DATA/"scenarios.json").read_text(encoding="utf-8"))]
 def tomorrow():
     return (datetime.now(ZoneInfo("Asia/Kolkata")).date()+timedelta(days=1)).isoformat()
 def write_json(path,obj):
