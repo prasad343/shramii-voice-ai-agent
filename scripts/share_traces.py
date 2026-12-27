@@ -40,6 +40,6 @@ def main():
         link=client.share_run(rid) if args.publish else None
         records[label]={"run_id":str(rid),"error":bool(run.error),"share_url":link}
     out=run_root/"langsmith_links.json"
-    out.write_text(json.dumps(records,indent=2))
+    out.write_text(json.dumps(records,indent=2),encoding="utf-8")
     print(json.dumps(records,indent=2));print("Saved",out)
 if __name__=="__main__":main()
