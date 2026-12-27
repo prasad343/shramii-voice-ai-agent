@@ -31,7 +31,7 @@ class RelationalStore:
             self.conn=sqlite3.connect(folder/"schedule.sqlite3",isolation_level=None,check_same_thread=False)
             self.conn.row_factory=sqlite3.Row
             self.conn.execute("PRAGMA foreign_keys=ON")
-        for stmt in (DATA/"schema.sql").read_text().split(";"):
+        for stmt in (DATA/"schema.sql").read_text(encoding="utf-8").split(";"):
             if stmt.strip():self.conn.execute(stmt)
         self.seed()
     @property
