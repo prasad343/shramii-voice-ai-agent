@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix="shramii-demo-") as tmp:
         d.rounded_rectangle((30,1043,1890,1053),radius=5,fill="#36565D")
         d.rounded_rectangle((30,1043,30+int(1860*(elapsed+seconds)/180),1053),radius=5,fill="#1BA994")
         frame=tmp/f"{i:02d}.png";im.save(frame)
-        speech=tmp/f"{i:02d}.txt";speech.write_text(narration)
+        speech=tmp/f"{i:02d}.txt";speech.write_text(narration,encoding="utf-8")
         wav=tmp/f"{i:02d}.wav";call(["ffmpeg","-y","-f","lavfi","-i",f"flite=textfile={speech}:voice=slt",str(wav)])
         rawdur=duration(wav);tempo=max(1,rawdur/(seconds-.65))
         if tempo>1.5:print("Fast narration",title,rawdur,seconds,flush=True)
@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory(prefix="shramii-demo-") as tmp:
         call(["ffmpeg","-y","-loop","1","-framerate","12","-i",str(frame),"-i",str(wav),"-t",str(seconds),"-af",f"atempo={tempo:.5f},apad,atrim=duration={seconds}","-c:v","libx264","-preset","ultrafast","-crf","22","-pix_fmt","yuv420p","-r","12","-threads","2","-c:a","aac","-ar","48000","-b:a","96k",str(clip)])
         clips.append(clip);script.append(f"## {elapsed//60:02d}:{elapsed%60:02d} - {title}\n\n{narration}\n");elapsed+=seconds
         print(f"Scene {i}: {seconds}s, voice {rawdur:.1f}s",flush=True)
-    concat=tmp/"concat.txt";concat.write_text("\n".join(f"file '{p}'" for p in clips))
+    concat=tmp/"concat.txt";concat.write_text("\n".join(f"file '{p}'" for p in clips),encoding="utf-8")
     call(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-t","180","-c","copy","-movflags","+faststart",str(OUT)])
 (ROOT/"docs/DEMO_SCRIPT.md").write_text("\n".join(script),encoding="utf-8")
 print(OUT,duration(OUT),flush=True)
